@@ -1381,9 +1381,9 @@ async def on_message(message):
     if message.content == "!supabase-table(quiz_score)":
         if user_id in ADMIN_USER_ID:
             await message.channel.send("📊 **管理者用メニュー：全ユーザークイズ成績一覧を取得中...**")
-            SUPABASE_URL = os.getenv("SUPABASE_URL")
+            supabase_url_link = os.getenv("SUPABASE_DASHBOARD_URL", "https://supabase.com")
             view = discord.ui.View()
-            view.add_item(discord.ui.Button(label="Supabase管理画面を開く", url=SUPABASE_URL, style=discord.ButtonStyle.link))
+            view.add_item(discord.ui.Button(label="Supabase管理画面を開く", url=supabase_url_link, style=discord.ButtonStyle.link))
             
             try:
                 response = supabase.table("user_scores").select("*").order("correct_count", desc=True).execute()
